@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Library Book System</title>
+</head>
+<body>
+
+<h2>Library Book Management</h2>
+<button onclick="showBooks()">Show Books</button>
+
+<div id="output"></div>
+
+<script>
+  class Book {
+    constructor(title, author, ...prices) {
+      this.title = title;
+      this.author = author;
+      this.prices = prices;
+    }
+
+    getFinalPrice = () => {
+      const extra = this.prices.reduce((sum, p) => sum + p, 0);
+      return extra;
+    };
+  }
+
+  const showBooks = () => {
+    const book1 = new Book("JavaScript Basics", "Lohith", 200, -20, 50);
+    const book2 = new Book("ES6 Guide", "Saahas", 300, -30, 70);
+
+    const books = [book1, book2];
+
+    let output = "";
+
+    books.forEach(book => {
+      const { title, author, prices } = book;
+
+      output += `
+        <p>Title: ${title}</p>
+        <p>Author: ${author}</p>
+        <p>Prices/Discounts: ${prices.join(", ")}</p>
+        <p>Final Price: ${book.getFinalPrice()}</p>
+        <hr>
+      `;
+    });
+
+    document.getElementById("output").innerHTML = output;
+  };
+</script>
+
+</body>
+</html>

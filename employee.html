@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee Management</title>
+</head>
+<body>
+  <h2>Employee Management System</h2>
+
+  <button onclick="getEmployees()">Load Employees</button>
+  <button onclick="addEmployee()">Add Employee</button>
+  <button onclick="updateEmployee()">Update Employee</button>
+  <button onclick="deleteEmployee()">Delete Employee</button>
+
+  <pre id="output"></pre>
+
+<script>
+const API = "https://jsonplaceholder.typicode.com/users";
+const output = document.getElementById("output");
+
+// GET
+function getEmployees() {
+  fetch(API)
+    .then(res => res.json())
+    .then(data => {
+      output.textContent = JSON.stringify(data, null, 2);
+    })
+    .catch(error => {
+      output.textContent = "Error: " + error;
+    });
+}
+
+// POST
+function addEmployee() {
+  fetch(API, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: "John Doe",
+      email: "john@example.com"
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    output.textContent = "Employee Added:\n" + JSON.stringify(data, null, 2);
+  })
+  .catch(error => {
+    output.textContent = "Error: " + error;
+  });
+}
+
+// PUT
+function updateEmployee() {
+  fetch(API + "/1", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: "Updated Name",
+      email: "updated@example.com"
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    output.textContent = "Employee Updated:\n" + JSON.stringify(data, null, 2);
+  })
+  .catch(error => {
+    output.textContent = "Error: " + error;
+  });
+}
+
+// DELETE
+function deleteEmployee() {
+  fetch(API + "/1", {
+    method: "DELETE"
+  })
+  .then(res => res.json())
+  .then(data => {
+    output.textContent = "Employee Deleted Successfully";
+  })
+  .catch(error => {
+    output.textContent = "Error: " + error;
+  });
+}
+</script>
+
+</body>
+</html>

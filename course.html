@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Course Registration</title>
+</head>
+<body>
+  <h2>Student Course Registration</h2>
+
+  <button onclick="viewCourses()">View Courses</button>
+  <button onclick="registerStudent()">Register Student</button>
+  <button onclick="updateRegistration()">Update Registration</button>
+  <button onclick="cancelRegistration()">Cancel Registration</button>
+
+  <pre id="courseOutput"></pre>
+
+<script>
+const COURSE_API = "https://jsonplaceholder.typicode.com/posts";
+const courseOutput = document.getElementById("courseOutput");
+
+// VIEW
+async function viewCourses() {
+  try {
+    const res = await fetch(COURSE_API);
+    const data = await res.json();
+    courseOutput.textContent = JSON.stringify(data.slice(0,5), null, 2);
+  } catch (error) {
+    courseOutput.textContent = "Error: " + error;
+  }
+}
+
+// REGISTER
+async function registerStudent() {
+  try {
+    const res = await fetch(COURSE_API, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ student: "Alice", course: "JavaScript" })
+    });
+    const data = await res.json();
+    courseOutput.textContent = "Registration Successful:\n" + JSON.stringify(data, null, 2);
+  } catch (error) {
+    courseOutput.textContent = "Error: " + error;
+  }
+}
+
+// UPDATE
+async function updateRegistration() {
+  try {
+    const res = await fetch(COURSE_API + "/1", {
+      method: "PUT",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ course: "Advanced JavaScript" })
+    });
+    const data = await res.json();
+    courseOutput.textContent = "Registration Updated:\n" + JSON.stringify(data, null, 2);
+  } catch (error) {
+    courseOutput.textContent = "Error: " + error;
+  }
+}
+
+// CANCEL
+async function cancelRegistration() {
+  try {
+    await fetch(COURSE_API + "/1", { method: "DELETE" });
+    courseOutput.textContent = "Registration Cancelled Successfully";
+  } catch (error) {
+    courseOutput.textContent = "Error: " + error;
+  }
+}
+</script>
+
+</body>
+</html>
